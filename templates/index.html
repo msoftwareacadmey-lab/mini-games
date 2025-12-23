@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% set title = "Mini Games - Home" %}
+{% block content %}
+<section class="hero">
+  <h1>5 мини тоглоом 🎯</h1>
+  <p>Доорх тоглоомуудаас сонгоод тоглоорой. Бүгд локал дээр чинь ажиллана.</p>
+</section>
+
+<section class="grid">
+  <a class="card" href="{{ url_for('guess_number_page') }}">
+    <h3>1) Санасан тоог таах</h3>
+    <p>1–100 хооронд нуугдсан тоог бага/их гэдгээр нь олоорой.</p>
+  </a>
+  <a class="card" href="{{ url_for('rps_page') }}">
+    <h3>2) Хайч • Чулуу • Даавуу</h3>
+    <p>Компьютертэй халз тоглоно. Түргэн бөгөөд хөгжилтэй.</p>
+  </a>
+  <a class="card" href="{{ url_for('image_guess_page') }}">
+    <h3>3) Зураг таах</h3>
+    <p>Зургийг хараад нэрийг нь таа (cat/dog/panda/fox).</p>
+  </a>
+  <a class="card" href="{{ url_for('fibonacci_page') }}">
+    <h3>4) Фибоначчигийн таавар</h3>
+    <p>Дараагийн тоог зөв оруулбал оноо өснө.</p>
+  </a>
+  <a class="card" href="{{ url_for('maze_page') }}">
+    <h3>5) Төөрдөг байшин</h3>
+    <p>Keyboard-оор хөдөлж гарах хаалгаа ол!</p>
+  </a>
+</section>
+{% endblock %}

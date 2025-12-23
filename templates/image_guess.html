@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% set title = "Зураг таах" %}
+{% block content %}
+<div class="panel">
+  <h2>🖼️ Зураг таах</h2>
+  <p class="muted">Оноо: <b>{{ score }}</b> • Доорх зураг юу вэ? (cat/dog/panda/fox)</p>
+
+  {% if msg %}
+    <div class="alert {{ kind }}">{{ msg }}</div>
+  {% endif %}
+
+  <div class="imagebox">
+    <img src="{{ url_for('static', filename='img/' + img.file) }}" alt="guess" />
+  </div>
+
+  <form class="row" method="post">
+    <input class="input" name="guess" placeholder="Ж: cat" autocomplete="off" />
+    <button class="btn" type="submit">Шалгах</button>
+  </form>
+
+  <form method="post" action="/image-guess/reset">
+    <button class="btn ghost" type="submit">Оноо тэглэх</button>
+  </form>
+
+  <div class="hint">
+    <span class="muted">Санамж: зөвхөн англи жижиг үсгээр бич.</span>
+  </div>
+</div>
+{% endblock %}

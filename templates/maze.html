@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% set title = "Төөрдөг байшин" %}
+{% block content %}
+<div class="panel">
+  <h2>🧩 Төөрдөг байшин</h2>
+  <p class="muted">W A S D (эсвэл сум) ашиглаад 🟢-г 🚪 хүртэл хүргээрэй.</p>
+
+  <div class="maze-wrap">
+    <canvas id="maze" width="520" height="520"></canvas>
+  </div>
+
+  <div class="row" style="margin-top:14px;">
+    <button class="btn" onclick="Maze.reset()">Дахин эхлэх</button>
+    <button class="btn ghost" onclick="Maze.newLevel()">Шинэ лабиринт</button>
+    <div class="pill" id="mazeScore">Оноо: 0</div>
+    <div class="pill" id="mazeBest">Best: 0</div>
+  </div>
+
+  <div class="hint muted">Зөвлөгөө: Хана мөргөвөл оноо буурна 😄</div>
+</div>
+{% endblock %}

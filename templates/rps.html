@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% set title = "Хайч Чулуу Даавуу" %}
+{% block content %}
+<div class="panel">
+  <h2>✂️🪨📄 Хайч • Чулуу • Даавуу</h2>
+
+  {% if msg %}
+    <div class="alert {{ kind }}">{{ msg }}</div>
+  {% endif %}
+
+  <form class="row" method="post">
+    <button class="btn" name="move" value="rock">🪨 Чулуу</button>
+    <button class="btn" name="move" value="paper">📄 Даавуу</button>
+    <button class="btn" name="move" value="scissors">✂️ Хайч</button>
+  </form>
+
+  {% if user and bot %}
+  <div class="result">
+    <div class="pill">Таны сонголт: <b>{{ user }}</b></div>
+    <div class="pill">Компьютер: <b>{{ bot }}</b></div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% set title = "Санасан тоог таах" %}
+{% block content %}
+<div class="panel">
+  <h2>🎯 Санасан тоог таах</h2>
+  <p class="muted">1–100 хооронд нуугдсан тоог ол. Оролдлого: <b>{{ tries if tries is not none else session.get('tries', 0) }}</b></p>
+
+  {% if msg %}
+    <div class="alert {{ kind }}">{{ msg }}</div>
+  {% endif %}
+
+  <form class="row" method="post">
+    <input class="input" name="guess" placeholder="Ж: 42" autocomplete="off" />
+    <button class="btn" type="submit">Таах</button>
+  </form>
+
+  <form method="post" action="/guess-number/reset">
+    <button class="btn ghost" type="submit">Шинэ тоглоом</button>
+  </form>
+</div>
+{% endblock %}

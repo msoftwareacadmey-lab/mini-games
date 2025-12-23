@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% set title = "Фибоначчигийн таавар" %}
+{% block content %}
+<div class="panel">
+  <h2>🧠 Фибоначчигийн таавар</h2>
+  <p class="muted">Оноо: <b>{{ score }}</b> • Дарааллын {{ step }} дахь тоог ол (a+b).</p>
+
+  {% if msg %}
+    <div class="alert {{ kind }}">{{ msg }}</div>
+  {% endif %}
+
+  <div class="bigrow">
+    <div class="tile">{{ a }}</div>
+    <div class="tile">{{ b }}</div>
+    <div class="tile q">?</div>
+  </div>
+
+  <form class="row" method="post">
+    <input class="input" name="next" placeholder="Дараагийн тоо" autocomplete="off" />
+    <button class="btn" type="submit">Шалгах</button>
+  </form>
+
+  <form method="post" action="/fibonacci/reset">
+    <button class="btn ghost" type="submit">Шинээр эхлэх</button>
+  </form>
+</div>
+{% endblock %}
